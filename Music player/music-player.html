@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Music Player</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            font-family: 'Segoe UI', sans-serif;
+            display: flex; flex-direction: column; 
+        }
+        .header { padding: 1rem; text-align: center; color: white; }
+        .player { 
+            background: rgba(255,255,255,0.15); 
+            backdrop-filter: blur(20px); 
+            border-radius: 25px; 
+            margin: 2rem; 
+            padding: 2rem; 
+            text-align: center; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3); 
+        }
+        .playlist { 
+            background: rgba(255,255,255,0.1); 
+            margin: 2rem; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            max-height: 300px; 
+            overflow-y: auto; 
+        }
+        .track { 
+            padding: 1rem; 
+            cursor: pointer; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            transition: all 0.3s; 
+        }
+        .track:hover, .track.active { 
+            background: rgba(255,255,255,0.2); 
+            color: #fff; 
+        }
+        .album { 
+            width: 180px; height: 180px; 
+            border-radius: 15px; 
+            margin: 0 auto 1.5rem; 
+            overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+            transition: transform 0.3s; 
+        }
+        .album.playing { animation: rotate 20s linear infinite; }
+        @keyframes rotate { 
+            from { transform: rotate(0deg); } 
+            to { transform: rotate(360deg); } 
+        }
+        input[type=range] { width: 80%; margin: 1rem 0; height: 6px; }
+        button { 
+            background: rgba(255,255,255,0.2); 
+            border: none; border-radius: 50px; 
+            padding: 1rem 1.5rem; 
+            margin: 0 0.5rem; 
+            color: white; 
+            font-size: 1.1rem; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+        }
+        button:hover { background: rgba(255,255,255,0.3); transform: scale(1.05); }
+        button.active { background: linear-gradient(45deg, #ff6b6b, #ff8e8e); }
+        .time { color: white; font-size: 1.1rem; margin: 1rem 0; font-weight: bold; }
+        .search { 
+            width: 70%; padding: 0.8rem; 
+            border-radius: 25px; 
+            border: none; 
+            margin-bottom: 1rem; 
+            font-size: 1rem; 
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎵 Music Player</h1>
+    </div>
+    
+    <div class="player">
+        <div class="album-container">
+            <img id="albumArt" src="../album.jpg" alt="Album Cover" class="album">
+        </div>
+        <audio id="audio"></audio>
+        <h3 id="currentTrack">Select a track...</h3>
+        <div class="time">
+            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+        </div>
+        <input type="range" id="seekSlider" min="0" max="100" value="0">
+        <div>
+            <button id="prevBtn">⏮</button>
+            <button id="playBtn" class="active">⏸</button>
+            <button id="nextBtn">⏭</button>
+        </div>
+        <div style="margin-top: 1rem;">
+            <button id="back10s">-10s</button>
+            <button id="forward10s">+10s</button>
+        </div>
+    </div>
+
+    <div class="playlist">
+        <input type="text" id="trackSearch" class="search" placeholder="Search tracks...">
+        <div id="trackList"></div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('playBtn');
+        const seekSlider = document.getElementById('seekSlider');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        const albumArt = document.getElementById('albumArt');
+        const currentTrackEl = document.getElementById('currentTrack');
+        const trackList = document.getElementById('trackList');
+        const trackSearch = document.getElementById('trackSearch');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const back10s = document.getElementById('back10s');
+        const forward10s = document.getElementById('forward10s');
+
+        const tracks = [
+            '01-song1.mp3', '02-song2.mp3', '03-song3.mp3', '04-song4.mp3', '05-song5.mp3',
+            '06-song6.mp3', '07-song7.mp3', '08-song8.mp3', '09-song9.mp3', '10-song10.mp3',
+            '11-song11.mp3', '12-song12.mp3', '13-song13.mp3', '14-song14.mp3', '15-song15.mp3'
+        ];
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+
+        function loadTrack(index) {
+            audio.src = `tracks/${tracks[index]}`;
+            currentTrackIndex = index;
+            currentTrackEl.textContent = `Track ${index + 1}: ${tracks[index].replace('.mp3', '')}`;
+            audio.load();
+        }
+
+        function updateTrackList() {
+            const searchTerm = trackSearch.value.toLowerCase();
+            const filteredTracks = tracks.filter((track, index) => 
+                track.toLowerCase().includes(searchTerm) || 
+                `track ${index + 1}`.includes(searchTerm)
+            );
+            
+            trackList.innerHTML = filteredTracks.map((track, idx) => {
+                const originalIndex = tracks.indexOf(track);
+                return `
+                    <div class="track ${originalIndex === currentTrackIndex ? 'active' : ''}" 
+                         data-index="${originalIndex}">
+                        Track ${originalIndex + 1}: ${track.replace('.mp3', '')}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Event listeners
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.textContent = '▶';
+                playBtn.classList.remove('active');
+                albumArt.classList.remove('playing');
+            } else {
+                audio.play();
+                playBtn.textContent = '⏸';
+                playBtn.classList.add('active');
+                albumArt.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            durationEl.textContent = formatTime(audio.duration);
+            seekSlider.max = audio.duration;
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                seekSlider.value = percent;
+                currentTimeEl.textContent = formatTime(audio.currentTime);
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            nextTrack();
+        });
+
+        seekSlider.addEventListener('input', () => {
+            const time = (seekSlider.value / 100) * audio.duration;
+            audio.currentTime = time;
+        });
+
+        prevBtn.addEventListener('click', prevTrack);
+        nextBtn.addEventListener('click', nextTrack);
+        back10s.addEventListener('click', () => audio.currentTime = Math.max(0, audio.currentTime - 10));
+        forward10s.addEventListener('click', () => audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10));
+
+        trackSearch.addEventListener('input', updateTrackList);
+        trackList.addEventListener('click', (e) => {
+            if (e.target.classList.contains('track')) {
+                const index = parseInt(e.target.dataset.index);
+                loadTrack(index);
+                updateTrackList();
+            }
+        });
+
+        function nextTrack() {
+            currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+            loadTrack(currentTrackIndex);
+            updateTrackList();
+        }
+
+        function prevTrack() {
+            currentTrackIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            loadTrack(currentTrackIndex);
+            updateTrackList();
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Initialize
+        loadTrack(0);
+        updateTrackList();
+    </script>
+</body>
+</html>

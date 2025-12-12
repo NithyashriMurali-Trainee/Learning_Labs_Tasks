@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Voice Search (Working Version)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #6a11cb;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .container {
+      background: rgba(255,255,255,0.15);
+      padding: 30px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+    input {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      border: none;
+      outline: none;
+      margin-top: 20px;
+    }
+    #micBtn {
+      margin-top: 15px;
+      padding: 15px 30px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      background: red;
+      color: white;
+      font-size: 1.2rem;
+    }
+    #micBtn.listening {
+      background: darkred;
+      animation: pulse 0.8s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .result {
+      margin: 15px 0;
+      padding: 15px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🔊 Voice Search</h1>
+    <p>Say commands like:</p>
+    <ul>
+      <li>“search javascript tutorial”</li>
+      <li>“youtube cute cats”</li>
+      <li>“open github.com”</li>
+    </ul>
+
+    <input id="searchInput" placeholder="Say or type something..." />
+    <button id="micBtn">🎤 Start</button>
+
+    <div id="results"></div>
+  </div>
+
+  <script src="voice.js"></script>
+</body>
+</html>

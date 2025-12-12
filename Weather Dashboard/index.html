@@ -1,0 +1,240 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Live Weather Dashboard</title>
+
+  <style>
+    :root {
+      --bg: #eef2ff;
+      --card: white;
+      --text: #111;
+      --sub: #555;
+      --anim: #2563eb;
+    }
+
+    body.dark {
+      --bg: #111827;
+      --card: #1f2937;
+      --text: #f3f4f6;
+      --sub: #9ca3af;
+      --anim: #34d399;
+    }
+
+    body {
+      font-family: system-ui, Segoe UI, Roboto, Arial;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 22px;
+      width: 440px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      width: 60%;
+    }
+
+    button {
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      color: white;
+      background: #2563eb;
+    }
+
+    #modeBtn {
+      background: #111;
+      float: right;
+      margin-top: -10px;
+      border-radius: 20px;
+    }
+
+    .value-box {
+      margin-top: 14px;
+      font-size: 1.15rem;
+      background: rgba(0,0,0,0.06);
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .label { font-weight: bold; }
+
+    .time { margin-top: 10px; font-size: 0.9rem; color: var(--sub); }
+
+    .forecast-box {
+      margin-top: 20px;
+      background: rgba(0,0,0,0.05);
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .forecast-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+    }
+
+    .flash {
+      animation: flashAnim 0.4s ease-in-out;
+    }
+
+    @keyframes flashAnim {
+      0% { background: var(--anim); color: white; }
+      100% { background: transparent; color: var(--text); }
+    }
+
+    .icon {
+      font-size: 2.6rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <button id="modeBtn">🌙</button>
+    <h2>🌦 Live Weather Dashboard</h2>
+
+    <input id="city" placeholder="Enter city (e.g., Chennai)" />
+    <button id="start">Start</button>
+    <button id="stop" disabled>Stop</button>
+
+    <p id="location" style="margin-top:15px;font-size:1.1rem;font-weight:bold;"></p>
+
+    <div class="icon" id="weatherIcon">⛅</div>
+
+    <div class="value-box">
+      <div><span class="label">Temperature:</span> <span id="temp">-</span></div>
+      <div><span class="label">Wind Speed:</span> <span id="wind">-</span></div>
+      <div><span class="label">Humidity:</span> <span id="humidity">-</span></div>
+    </div>
+
+    <div class="time">
+      <span>Last Updated:</span> <span id="updated">--</span>
+    </div>
+
+    <div class="forecast-box">
+      <h4>Next 6 Hours Forecast</h4>
+      <div id="forecastList"></div>
+    </div>
+  </div>
+
+<script>
+  const startBtn = document.getElementById('start');
+  const stopBtn = document.getElementById('stop');
+  const cityInput = document.getElementById('city');
+  const modeBtn = document.getElementById('modeBtn');
+
+  const elLocation = document.getElementById('location');
+  const elTemp = document.getElementById('temp');
+  const elWind = document.getElementById('wind');
+  const elHumidity = document.getElementById('humidity');
+  const elUpdated = document.getElementById('updated');
+  const elIcon = document.getElementById('weatherIcon');
+  const forecastList = document.getElementById('forecastList');
+
+  let es;
+
+  function getWeatherIcon(code) {
+    if (code === 0) return "☀️";
+    if ([1,2].includes(code)) return "🌤️";
+    if (code === 3) return "☁️";
+    if ([45,48].includes(code)) return "🌫️";
+    if ([51,53,55,56].includes(code)) return "🌦️";
+    if ([61,63,65].includes(code)) return "🌧️";
+    if ([71,73,75].includes(code)) return "❄️";
+    if ([95,96].includes(code)) return "⛈️";
+    return "⛅";
+  }
+
+  modeBtn.onclick = () => {
+    document.body.classList.toggle("dark");
+    modeBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+  };
+
+  function flash(el) {
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+  }
+
+  startBtn.onclick = () => {
+    const city = cityInput.value.trim();
+    if (!city) return alert("Enter a city");
+
+    if (es) es.close();
+
+    es = new EventSource(`/api/stream?city=${encodeURIComponent(city)}`);
+    elLocation.textContent = "Connecting...";
+
+    es.addEventListener("meta", e => {
+      const meta = JSON.parse(e.data);
+      elLocation.textContent = meta.location;
+    });
+
+    es.addEventListener("update", e => {
+      const d = JSON.parse(e.data);
+
+      if (d.current) {
+        elTemp.textContent = d.current.temperature + " °C";
+        elWind.textContent = d.current.windspeed + " m/s";
+        elHumidity.textContent = d.hourly.relativehumidity_2m[0] + " %";
+        elIcon.textContent = getWeatherIcon(d.current.weathercode);
+
+        flash(elTemp);
+        flash(elWind);
+        flash(elHumidity);
+
+        elUpdated.textContent = new Date().toLocaleTimeString();
+      }
+
+      let hours = d.hourly.time.slice(1, 7);
+      let temps = d.hourly.temperature_2m.slice(1, 7);
+      forecastList.innerHTML = "";
+
+      hours.forEach((t, i) => {
+        forecastList.innerHTML += `
+          <div class="forecast-item">
+            <span>${new Date(t).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})}</span>
+            <span>${temps[i]} °C</span>
+          </div>
+        `;
+      });
+    });
+
+    startBtn.disabled = true;
+    stopBtn.disabled = false;
+  };
+
+  stopBtn.onclick = () => {
+    if (es) es.close();
+
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+
+    elLocation.textContent = "";
+    elTemp.textContent = "-";
+    elWind.textContent = "-";
+    elHumidity.textContent = "-";
+    elUpdated.textContent = "--";
+    forecastList.innerHTML = "";
+  };
+</script>
+
+</body>
+</html>
