@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Habit Checklist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <h1>Daily Habit Checklist</h1>
+
+  <div class="add-box">
+    <input id="habitInput" placeholder="Add a habit (study, exercise, reading)">
+    <button onclick="addHabit()">Add</button>
+  </div>
+
+  <h2>Today's Habits</h2>
+  <ul id="habitList" class="habit-list"></ul>
+
+  <h2>Suggested Habits</h2>
+  <ul id="suggestions" class="simple-list"></ul>
+
+  <h2>Last 5 Days Summary</h2>
+  <ul id="summary" class="simple-list"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

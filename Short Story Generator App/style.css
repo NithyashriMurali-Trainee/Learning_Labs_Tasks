@@ -1,0 +1,32 @@
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+}
+.container {
+  width: 800px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+input, button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 8px;
+}
+button {
+  background: #6a5acd;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.card {
+  background: #eef1f5;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 6px;
+}
+li {
+  margin-bottom: 10px;
+}

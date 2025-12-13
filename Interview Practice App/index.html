@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interview Practice App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Interview Practice App</h1>
+
+    <label>Select Topic</label>
+    <select id="topic">
+      <option value="javascript">JavaScript</option>
+      <option value="react">React</option>
+      <option value="java">Java</option>
+    </select>
+
+    <label>Select Difficulty</label>
+    <select id="difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+
+    <button onclick="generateQuestion()">Generate Question</button>
+
+    <div class="box">
+      <h3>Question</h3>
+      <p id="question">Click Generate</p>
+    </div>
+
+    <textarea id="answer" placeholder="Type your answer here..."></textarea>
+    <button onclick="evaluateAnswer()">Submit Answer</button>
+
+    <div class="box">
+      <h3>Evaluation</h3>
+      <p id="feedback"></p>
+    </div>
+
+    <div class="box">
+      <h3>Previous Answers</h3>
+      <ul id="history"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f5f7fa;
+  color: #333;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #2b5876, #4e4376);
+  color: white;
+  padding: 30px;
+}
+
+.sidebar h2 {
+  margin-top: 0;
+}
+
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+textarea {
+  width: 100%;
+  height: 90px;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+button {
+  margin-top: 12px;
+  padding: 10px 18px;
+  background: #2b5876;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e3c52;
+}
+
+.book-card {
+  background: white;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.score {
+  font-size: 13px;
+  color: #555;
+}
+
+.match {
+  font-size: 13px;
+  color: #2b5876;
+}
+
+.interested { color: green; }
+.not-interested { color: red; }

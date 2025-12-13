@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Book Recommender</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>📚 Book AI</h2>
+    <p>Describe what you want to read</p>
+  </aside>
+
+  <main class="main">
+    <h1>Smart Book Recommendation</h1>
+    <textarea id="input" placeholder="Eg: career growth, productivity, technology, startup mindset"></textarea>
+    <button onclick="recommend()">Find Books</button>
+
+    <section>
+      <h2>Recommendations</h2>
+      <div id="results"></div>
+    </section>
+
+    <section>
+      <h2>Saved Books</h2>
+      <ul id="saved"></ul>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

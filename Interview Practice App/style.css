@@ -1,0 +1,47 @@
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+.container {
+  width: 600px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+select, textarea, button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+}
+
+textarea {
+  height: 100px;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.box {
+  margin-top: 15px;
+  padding: 10px;
+  background: #eef1f5;
+  border-radius: 5px;
+}

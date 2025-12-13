@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vocabulary Builder (Real Synonyms)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>Vocabulary Builder – Real Synonyms</h1>
+
+<input id="wordInput" placeholder="Enter a word">
+<button onclick="loadWord()">Load Word</button>
+
+<div class="card">
+<h2 id="w"></h2>
+<p><b>Definition:</b> <span id="d"></span></p>
+<p><b>Synonyms:</b> <span id="s"></span></p>
+<ul id="ex"></ul>
+<button onclick="favorite()">⭐ Favorite</button>
+</div>
+
+<div class="card">
+<h2>Quiz – Fill in the Blank</h2>
+<p id="quizQ"></p>
+<input id="quizA" placeholder="Answer">
+<button onclick="check()">Submit</button>
+<p id="res"></p>
+</div>
+
+<div class="card">
+<h2>Favorites</h2>
+<ul id="fav"></ul>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

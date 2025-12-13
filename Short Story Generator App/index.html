@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Short Story Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h1>Short Story Generator</h1>
+
+  <p>Enter any 3 words (character / place / object / emotion):</p>
+  <input id="w1" placeholder="Word 1">
+  <input id="w2" placeholder="Word 2">
+  <input id="w3" placeholder="Word 3">
+  <button onclick="generateStory()">Generate Story</button>
+
+  <div class="card">
+    <h2>Generated Story</h2>
+    <p id="story"></p>
+    <button onclick="saveStory()">💾 Save</button>
+    <button onclick="toggleFavorite()">⭐ Favorite</button>
+  </div>
+
+  <div class="card">
+    <h2>Saved Stories</h2>
+    <ul id="history"></ul>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
